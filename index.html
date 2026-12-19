@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaggy — Python Developer</title>
+<meta name="description" content="Портфолио Shaggy. Telegram-боты, веб-приложения и автоматизация на Python. Восемь интерактивных демо.">
+<meta name="theme-color" content="#100f23">
+<meta property="og:image" content="https://sheggi46.github.io/assets/social.png">
+<meta property="og:title" content="Shaggy — Python Developer">
+<link rel="icon" href="assets/cat.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="demo.css">
+<script defer src="sky.js"></script><script defer src="art.js"></script><script defer src="app.js"></script><script defer src="demos.js"></script>
+</head>
+<body>
+<div class="landscape" id="home">
+<canvas id="sky" width="640" height="280" aria-hidden="true"></canvas>
+<header class="wrap"><a class="brand" href="#home"><img src="assets/cat.svg" width="37" height="37" alt="">Shaggy</a>
+<nav><a href="#projects" data-ru="Проекты" data-en="Projects"></a><a href="#about" data-ru="Обо мне" data-en="About"></a><a href="https://github.com/Sheggi46" target="_blank" rel="noopener">GitHub <i data-icon="external"></i></a></nav>
+<button id="lang" title="English / Русский"><i data-icon="globe"></i><span>EN</span></button>
+</header>
+<div class="wrap hero">
+<div class="tag"><span></span>Python Developer</div>
+<h1 aria-label="Shaggy"><canvas id="name" width="220" height="43"></canvas><b></b></h1>
+<p data-ru="Создаю Telegram-ботов, веб-приложения и инструменты для автоматизации на Python." data-en="I build Telegram bots, web apps and automation tools with Python."></p>
+<div class="actions"><a href="#projects" class="primary"><i data-icon="grid"></i><span data-ru="Мои проекты" data-en="View projects"></span></a><a class="ghost" href="https://github.com/Sheggi46" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a></div>
+</div>
+</div>
+<main class="wrap">
+<section id="projects">
+<div class="section-head"><h2><i class="pixel"></i><span data-ru="Проекты" data-en="Projects"></span><sup id="count">08</sup></h2>
+<div id="filter"></div></div>
+<div id="catalog"></div>
+</section>
+<section id="about">
+<div><h2><i class="pixel"></i><span data-ru="Обо мне" data-en="About me"></span></h2>
+<p data-ru="Я Shaggy. Пишу на Python и люблю задачи, где можно убрать ручную работу. Среди моих проектов — боты для заявок и уведомлений, запись в барбершоп и сборка Excel-отчётов." data-en="I’m Shaggy. I use Python to take repetitive work off people’s hands. My projects include Telegram bots for leads and alerts, a booking app and an Excel report generator."></p>
+<a class="ghost" href="https://github.com/Sheggi46" target="_blank" rel="noopener"><i data-icon="github"></i>Sheggi46 <i data-icon="external"></i></a></div>
+<div class="stack"><h3 data-ru="Мой стек" data-en="My toolkit"></h3><div>Python · Flask · SQLite</div><div>Telegram Bot API · REST</div><div>openpyxl · Whisper · Ollama</div></div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#home"><img src="assets/cat.svg" width="31" height="31" alt="">Shaggy</a><a href="#home"><span data-ru="Наверх" data-en="Back to top"></span> ↑</a></footer>
+<dialog aria-labelledby="project-title"><div class="top"><div><h2 id="project-title"></h2><small id="tools"></small></div><button id="close" aria-label="Close">×</button></div>
+<div id="content"></div><div class="bottom"><button id="reset"><i data-icon="reset"></i><span data-ru="Сбросить" data-en="Reset"></span></button><a id="source" target="_blank" rel="noopener"><i data-icon="github"></i><span data-ru="Исходный код" data-en="Source code"></span> ↗</a></div>
+</dialog>
+</body></html>
+
