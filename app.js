@@ -16,7 +16,8 @@ const projects=[
  ['PriceHawk',2,'#ffcf80','HTTP · SQLite · Telegram','Следит за ценой товара и сообщает, когда она опускается до заданной суммы.','Follow a product price and get an alert when it reaches your target.'],
  ['ServerEye',2,'#8bd6ff','HTTP · SQLite · Telegram','Отправляет уведомления о сбоях и восстановлении веб-сервиса.','Get notified when a web service goes down or comes back online.'],
  ['Watchpost',1,'#ffabbb','Telegram · GitHub API','Следит за релизами GitHub и присылает ссылку на новую версию.','Follow GitHub releases and get a link when a new version ships.'],
- ['Sortkit',2,'#93e7ca','Python · pathlib','Наводит порядок в загрузках с предпросмотром и отменой переноса.','Preview, sort and undo file moves in your downloads folder.']
+ ['Sortkit',2,'#93e7ca','Python · pathlib','Наводит порядок в загрузках с предпросмотром и отменой переноса.','Preview, sort and undo file moves in your downloads folder.'],
+ ['Lumen',2,'#90dcff','C# · WPF · Arduino','Управляет ARGB-подсветкой и выключает компьютер по таймеру.','Control ARGB lighting and schedule shutdown or sleep on Windows.']
 ]
 const root='https://github.com/Sheggi46/'
 const modal=$('dialog')

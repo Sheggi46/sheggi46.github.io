@@ -18,6 +18,28 @@ function frame(hint,body){
 }
 const result='<div id="result" aria-live="polite"></div>'
 const demos={
+ lumen(){
+  frame(tr('Настрой подсветку виртуального вентилятора.','Adjust the lighting on a virtual fan.'),`
+   <div class="lum-fan" aria-hidden="true"><div id="lum-ring"></div></div>
+   <label>${tr('Эффект','Effect')}<select id="lum-mode">
+    <option value="rainbow">${tr('Радуга','Rainbow')}</option>
+    <option value="solid">${tr('Статичный','Static')}</option>
+    <option value="pulse">${tr('Дыхание','Breathe')}</option>
+   </select></label>
+   <label class="row">${tr('Цвет','Color')}<input type="color" id="lum-color" value="#81dfff"></label>
+   <label>${tr('Яркость','Brightness')} <output id="lum-value" for="lum-level"></output>
+    <input id="lum-level" type="range" value="80" min="0" max="100"></label>`)
+  const mode=$('#lum-mode'),color=$('#lum-color'),level=$('#lum-level'),ring=$('#lum-ring')
+  function update(){
+   ring.className=mode.value
+   ring.style.background=mode.value==='rainbow'?'':color.value
+   ring.style.opacity=level.value/100
+   $('#lum-value').textContent=level.value+'%'
+  }
+  color.oninput=()=>{if(mode.value==='rainbow')mode.value='solid';update()}
+  mode.onchange=level.oninput=update
+  update()
+ },
  bookflow(){
   const services=tr(['Стрижка','Борода','Смена образа'],['Haircut','Beard trim','Restyle'])
   const days=Array.from({length:7},(_,i)=>{

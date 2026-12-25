@@ -21,6 +21,7 @@ function paint(canvas,id){
  datapulse:['#126270','#5cd2c2',m,'#175365'],
  leadforge:['#32468c','#85b6ff','#a2c6ff','#314a90'],
  pricehawk:['#b55830','#fbcf78',y,'#913933'],
+ lumen:['#292960','#638fdb','#98eaff','#232557'],
  servereye:['#2d4175','#459ada','#85deff','#173670'],
  watchpost:['#533885','#f989a2',p,'#553478'],
  sortkit:['#137371','#91dcba',m,'#24665e']}[id]
@@ -91,6 +92,15 @@ function paint(canvas,id){
     for(let [x,t,X,T] of [[0,27,27,51],[27,51,44,39],[44,39,76,67],[126,67,163,36],[163,36,178,42],[178,42,207,18]])line(x,t,X,T,w)
     for(let j=0;j<3;j++){disc(123,61-j*5,22,n);disc(123,61-j*5,19,y);disc(123,61-j*5,13,'#dc8332');disc(123,61-j*5,10,y)}
     box(64,20,47,56,w);box(81,14,13,12,p);line(76,60,98,36,n,4);disc(79,40,5,p);disc(98,59,5,p)
+   }else if(id==='lumen'){
+    box(68,12,73,73,n)
+    for(let i of [-31,31])for(let j of [-31,31])disc(104+i,48+j,2,l)
+    for(let x=-32;x<=32;x++)for(let y=-32;y<=32;y++){
+     const radius=Math.hypot(x,y),angle=Math.atan2(y,x)+Math.PI
+     if(radius<=32 && radius>=26)b(104+x,48+y,1,1,'hsl('+Math.floor(angle*57)+' 94% 74%)')
+     if(radius<23 && radius>7 && (angle*7+radius*.24)%6.283<4)b(104+x,48+y,1,1,l)
+    }
+    disc(104,48,6,w)
    }else if(id==='servereye'){
     for(let i=0;i<3;i++){box(63,16+21*i,72,20,l);b(69,24+21*i,23,4);b(122,23+21*i,6,6,m)}
     disc(128,58,22,n);disc(128,58,18,glint);disc(128,58,14,w);disc(128,58,9,n);b(128,51,5,5,w);line(142,73,152,83,n,6)

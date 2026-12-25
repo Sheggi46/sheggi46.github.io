@@ -48,3 +48,15 @@ dialog button:disabled{opacity:.42;cursor:not-allowed}
  .bottom>*{font-size:13px}.hint{font-size:15px}.run,.soft,.slots button{padding:9px 10px}
 }
 @media(max-width:540px){dialog{max-height:95dvh}.slots{grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.slots button{padding:9px 2px;font-size:14px}.hint{margin-bottom:13px}.note{margin-top:14px}#result:empty{margin:0}}
+
+.lum-fan{width:146px;aspect-ratio:1;margin:14px auto;border:6px solid #101023;border-radius:20px;position:relative;background:#101023}
+#lum-ring{height:100%;border-radius:50%;background:conic-gradient(#ff83a2,#ffdf81,#79ffbd,#68dfff,#b696ff,#ff83a2)}
+.lum-fan:after{content:'';position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,#fff2d6 13%,#14162e 14% 20%,transparent 21% 65%,#14162e 66%),repeating-conic-gradient(#434974 0deg 30deg,#14162e 31deg 45deg)}
+#lum-color{width:54px;height:34px;padding:2px;cursor:pointer}
+#lum-level{display:block;width:100%;padding:0;accent-color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ #lum-ring.rainbow{animation:lum-spin 7s linear infinite}
+ #lum-ring.pulse{animation:lum-pulse 2s ease-in-out infinite alternate}
+}
+@keyframes lum-spin{to{transform:rotate(360deg)}}
+@keyframes lum-pulse{to{filter:brightness(.15)}}
