@@ -21,6 +21,7 @@ function paint(canvas,id){
  datapulse:['#126270','#5cd2c2',m,'#175365'],
  leadforge:['#32468c','#85b6ff','#a2c6ff','#314a90'],
  pricehawk:['#b55830','#fbcf78',y,'#913933'],
+ 'aula-glass':['#343479','#66cfcd','#85efde','#303369'],
  lumen:['#292960','#638fdb','#98eaff','#232557'],
  servereye:['#2d4175','#459ada','#85deff','#173670'],
  watchpost:['#533885','#f989a2',p,'#553478'],
@@ -92,6 +93,15 @@ function paint(canvas,id){
     for(let [x,t,X,T] of [[0,27,27,51],[27,51,44,39],[44,39,76,67],[126,67,163,36],[163,36,178,42],[178,42,207,18]])line(x,t,X,T,w)
     for(let j=0;j<3;j++){disc(123,61-j*5,22,n);disc(123,61-j*5,19,y);disc(123,61-j*5,13,'#dc8332');disc(123,61-j*5,10,y)}
     box(64,20,47,56,w);box(81,14,13,12,p);line(76,60,98,36,n,4);disc(79,40,5,p);disc(98,59,5,p)
+   }else if(id==='aula-glass'){
+    box(42,22,124,58,n);box(42,19,124,58,l);box(45,22,118,52,n)
+    for(let j=0;j<6;j++)for(let i=0;i<14;i++){
+     if((i>=12&&j<3)||(j===5&&i>3&&i<9))continue
+     const color=[p,y,w,m,l,'#c7a2ff'][Math.floor((i+j)/3.2)]
+     b(48+i*8,25+j*8,i===3&&j===5?47:7,7,color)
+     b(49+i*8,26+j*8,3,1,'#ffffffaa')
+    }
+    b(144,25,15,23,m);disc(151,36,6,n);disc(151,36,3,w)
    }else if(id==='lumen'){
     box(68,12,73,73,n)
     for(let i of [-31,31])for(let j of [-31,31])disc(104+i,48+j,2,l)

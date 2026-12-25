@@ -4,7 +4,7 @@
 
 ![Shaggy skyline](assets/social.png)
 
-Nine interactive browser demos, original pixel illustrations and recorded examples. Switch between Russian and English or share a direct link to any project.
+Ten interactive browser demos, original pixel illustrations and recorded examples. Switch between Russian and English or share a direct link to any project.
 
 | Demo | Try it |
 | --- | --- |
@@ -17,6 +17,7 @@ Nine interactive browser demos, original pixel illustrations and recorded exampl
 | [Watchpost](https://sheggi46.github.io/#watchpost) | Simulate a release notification |
 | [Sortkit](https://sheggi46.github.io/#sortkit) | Sort a virtual folder and undo |
 | [Lumen](https://sheggi46.github.io/#lumen) | Preview ARGB effects and adjust brightness |
+| [AULA Glass](https://sheggi46.github.io/#aula-glass) | Paint individual keys on a virtual keyboard |
 
 ## Local preview
 

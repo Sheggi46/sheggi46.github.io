@@ -17,18 +17,20 @@ const projects=[
  ['ServerEye',2,'#8bd6ff','HTTP · SQLite · Telegram','Отправляет уведомления о сбоях и восстановлении веб-сервиса.','Get notified when a web service goes down or comes back online.'],
  ['Watchpost',1,'#ffabbb','Telegram · GitHub API','Следит за релизами GitHub и присылает ссылку на новую версию.','Follow GitHub releases and get a link when a new version ships.'],
  ['Sortkit',2,'#93e7ca','Python · pathlib','Наводит порядок в загрузках с предпросмотром и отменой переноса.','Preview, sort and undo file moves in your downloads folder.'],
- ['Lumen',2,'#90dcff','C# · WPF · Arduino','Управляет ARGB-подсветкой и выключает компьютер по таймеру.','Control ARGB lighting and schedule shutdown or sleep on Windows.']
+ ['Lumen',2,'#90dcff','C# · WPF · Arduino','Управляет ARGB-подсветкой и выключает компьютер по таймеру.','Control ARGB lighting and schedule shutdown or sleep on Windows.'],
+ ['AULA Glass',3,'#83efdf','JavaScript · Node.js · WebHID','Настраивает подсветку, макросы и GIF на экране AULA S75 Pro.','Customize lighting, macros and display GIFs on the AULA S75 Pro.']
 ]
+const projectId=name=>name.toLowerCase().replaceAll(' ','-')
 const root='https://github.com/Sheggi46/'
 const modal=$('dialog')
 let en=new URLSearchParams(location.search).get('lang')==='en',filter=0,active=''
 const tr=(a,b)=>en?b:a
 function gallery(){
  const list=projects.filter(p=>!filter||p[1]===filter)
- $('#count').textContent='0'+list.length
+ $('#count').textContent=String(list.length).padStart(2,'0')
  $('#catalog').replaceChildren()
  for(const [name,category,color,stack,ru,eng] of list){
-  const id=name.toLowerCase(),card=document.createElement('article')
+  const id=projectId(name),card=document.createElement('article')
   card.className='card';card.style.setProperty('--accent',color)
   card.innerHTML=`<button class="art" aria-label="${name} · ${tr('Демо','Demo')}"><canvas width="208" height="100"></canvas></button><div class="info"><h3>${name}</h3><p>${tr(ru,eng)}</p><div class="meta"><button>${icon('play')}${tr('Открыть демо','Try demo')}</button><a target="_blank" rel="noopener" href="${root+id}">${icon('github')}GitHub</a></div></div>`
   card.querySelectorAll('button').forEach(button=>button.onclick=()=>{
@@ -61,7 +63,7 @@ $('#lang').onclick=()=>{
  render()
 }
 function openProject(id){
- const project=projects.find(p=>p[0].toLowerCase()===id)
+ const project=projects.find(p=>projectId(p[0])===id)
  if(!project){modal.close();return}
  active=id
  $('#project-title').textContent=project[0]

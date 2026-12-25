@@ -18,6 +18,32 @@ function frame(hint,body){
 }
 const result='<div id="result" aria-live="polite"></div>'
 const demos={
+ 'aula-glass'(){
+  frame(tr('Выбери цвет и нажми на клавиши, чтобы изменить их подсветку.','Pick a color and click keys to paint their backlight.'),`
+   <div id="aula-board"></div>
+   <div class="row"><label for="aula-color">${tr('Цвет клавиши','Key color')}</label>
+   <input type="color" id="aula-color" value="#ff9a87">
+   ${button('aula-fill',tr('Залить все','Fill all'),'soft')}</div>
+   <label>${tr('Яркость','Brightness')} <output id="aula-value" for="aula-level">5 / 5</output>
+   <input type="range" id="aula-level" min="0" max="5" value="5"></label>`)
+  const board=$('#aula-board'),color=$('#aula-color'),level=$('#aula-level')
+  for(const letters of ['1234567890','QWERTYUIOP','ASDFGHJKL','ZXCVBNM']){
+   const row=document.createElement('div')
+   board.append(row)
+   for(const letter of letters){
+    const key=document.createElement('button')
+    key.textContent=letter
+    key.style.background='hsl('+(172+row.childElementCount*11)+' 85% 77%)'
+    key.onclick=()=>key.style.background=color.value
+    row.append(key)
+   }
+  }
+  $('#aula-fill').onclick=()=>board.querySelectorAll('button').forEach(key=>key.click())
+  level.oninput=()=>{
+   board.style.setProperty('--level',level.value/5)
+   $('#aula-value').textContent=level.value+' / 5'
+  }
+ },
  lumen(){
   frame(tr('Настрой подсветку виртуального вентилятора.','Adjust the lighting on a virtual fan.'),`
    <div class="lum-fan" aria-hidden="true"><div id="lum-ring"></div></div>

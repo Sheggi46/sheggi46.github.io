@@ -60,3 +60,11 @@ dialog button:disabled{opacity:.42;cursor:not-allowed}
 }
 @keyframes lum-spin{to{transform:rotate(360deg)}}
 @keyframes lum-pulse{to{filter:brightness(.15)}}
+
+#aula-board{padding:clamp(5px,1vw,12px);background:#100f23;border-radius:14px;margin-bottom:16px}
+#aula-board div{display:flex;justify-content:center;gap:1%}
+#aula-board div+div{margin-top:1%}
+#aula-board button{width:9%;aspect-ratio:1;border-radius:15%;color:#15132a;font-weight:800;font-size:clamp(12px,3vw,18px);box-shadow:inset 0 -3px #17163442;opacity:calc(.45 + var(--level,1)*.55)}
+#aula-board button:is(:hover,:focus-visible){outline:2px solid white;outline-offset:1px}
+#aula-color{width:50px;height:36px;padding:3px;cursor:pointer;margin-right:10px}
+#aula-level{padding:0}
